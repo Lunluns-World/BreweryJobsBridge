@@ -1,0 +1,11 @@
+build/
+target/
+out/
+dist/
+*.jar
+*.class
+.idea/
+*.iml
+.vscode/
+.gradle/
+.DS_Store

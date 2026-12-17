@@ -1,0 +1,92 @@
+# BreweryJobsBridge：BreweryX 的酒在封瓶台封好時，給 Jobs 釀造師錢、點數和經驗。
+# 每瓶只給一次（酒上會記號），只有正在當釀造師的人才拿得到。
+# 改完用 /breweryjobs reload 套用。
+
+enabled: true
+job: Brewer            # Jobs 的職業名稱
+
+# 品質（星數 0~10）低於這個不給
+min-quality: 5
+# true：金額 × 星數/10（10 星全額、5 星半價）
+quality-scale: true
+# 每升 1 等多給 1%（跟 Jobs 原本的收入公式一樣）
+level-bonus-per-level: 0.01
+# 經驗 = 金額 × exp-ratio（brewer.yml 原本是 1:1）
+exp-ratio: 1.0
+# Jobs 點數 = 金額 × points-ratio（brewer.yml 原本是 1:1，填 0 就不給點數）
+points-ratio: 1.0
+# 每瓶 10 星、1 等的金額和經驗最多這麼多，防止設定打錯多打一個 0
+max-per-bottle: 1000
+# 創造或旁觀模式封瓶不給（防止創造模式複製酒來刷）
+ignore-creative: true
+
+# 每人每天上限，填 0 代表不限。紀錄存在玩家身上；有用 HuskSync（persistent_data: true）時各伺服器共用同一個上限
+daily-limit:
+  bottles: 64
+  money: 10000
+  reset-hour: 4        # 跟每日任務一樣早上 4 點重置
+  timezone: Asia/Taipei
+
+messages:
+  paid: "&d[釀造師] &f封好 {recipe} &e{stars}★ &f獲得 &a${money} &f和 &b{exp} 經驗"
+  low-quality: "&d[釀造師] &7{recipe} 只有 {stars}★，5 星以上封瓶才有收入"
+  daily-cap: "&d[釀造師] &7今天的封瓶收入已達上限，明天 4 點重置"
+
+# 沒列在下面的配方用這個公式算 10 星、1 等的金額：
+# 基本 + 煮的分鐘 × 1.5 + 蒸餾次數 × 8 + 熟成年數 × 4 + 難度 × 3
+fallback-formula:
+  base: 5
+  per-cooking-minute: 1.5
+  per-distill-run: 8
+  per-age-year: 4
+  per-difficulty: 3
+
+# 每瓶 10 星、1 等時的金額（預設用上面公式算好）。錢和點數每升 1 等多 1%，經驗不隨等級變。
+# 可以加 exp: 數字 單獨指定經驗；money: 0 代表這個配方不給錢；負數會當成 0。
+recipes:
+  wheatbeer: { money: 28 }   # 頂級小麥啤酒
+  beer: { money: 32 }   # 頂級啤酒
+  darkbeer: { money: 55 }   # 頂級黑啤酒
+  wine: { money: 105 }   # 紅酒
+  mead: { money: 32 }   # 黃金蜂蜜酒
+  ap_mead: { money: 39 }   # 甜金蘋果蜂蜜酒
+  cidre: { money: 40 }   # 頂級蘋果酒
+  apple_liquor: { money: 92 }   # 卡巴度斯
+  whiskey: { money: 129 }   # 蘇格蘭威士忌
+  rum: { money: 104 }   # 金色蘭姆酒
+  vodka: { money: 64 }   # 俄羅斯伏特加
+  shroom_vodka: { money: 93 }   # 發光蘑菇伏特加
+  gin: { money: 48 }   # 老湯姆琴酒
+  tequila: { money: 107 }   # 陳年龍舌蘭
+  absinthe: { money: 82 }   # 烈性苦艾酒
+  gr_absinthe: { money: 88 }   # 亮綠苦艾酒
+  potato_soup: { money: 13 }   # 馬鈴薯湯
+  coffee: { money: 17 }   # 濃咖啡
+  eggnog: { money: 32 }   # 荷蘭蛋黃酒
+  g_vodka: { money: 74 }   # 閃耀黃金伏特加
+  fire_whiskey: { money: 140 }   # 烈焰威士忌
+  hot_choc: { money: 14 }   # 熱可可
+  iced_coffee: { money: 19 }   # 濃冰咖啡
+  kaoliang: { money: 62 }   # 陳年高粱
+  sakura: { money: 47 }   # 盛開櫻花酒
+  bubble_tea: { money: 16 }   # 手搖珍珠奶茶
+  sarsaparilla: { money: 16 }   # 冰鎮黑森沙士
+  apple_soda: { money: 14 }   # 冰涼蘋果汽打
+  formosa_beer: { money: 24 }   # 寶島生啤
+  shaoxing: { money: 75 }   # 陳年紹興
+  rice_wine: { money: 31 }   # 頂級米酒
+  winter_melon_tea: { money: 19 }   # 古早味冬瓜茶
+  herbal_tea: { money: 20 }   # 消暑青草茶
+  moutai: { money: 99 }   # 飛天貓台
+  erguotou: { money: 42 }   # 陳釀二鍋頭
+  qingdao_beer: { money: 30 }   # 頂級清島啤酒
+  herbal_cool: { money: 16 }   # 正宗汪老吉
+  coconut_milk: { money: 14 }   # 椰林鮮榨椰汁
+  plum_soup: { money: 22 }   # 古法酸梅湯
+  sake: { money: 43 }   # 大吟釀
+  umeshu: { money: 62 }   # 熟成梅酒
+  shochu: { money: 37 }   # 芋燒酎
+  calpis: { money: 13 }   # 濃郁可樂必思
+  yakult: { money: 21 }   # 每日益菌多
+  ramune: { money: 16 }   # 冰鎮彈珠汽水
+  sports_drink: { money: 13 }   # 冰涼礦寶力
